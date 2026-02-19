@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Estoque - Farmácia</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Controle de Estoque</h1>
+  </header>
+
+  <main>
+    <table>
+      <thead>
+        <tr>
+          <th>Nome</th>
+          <th>Categoria</th>
+          <th>Quantidade</th>
+          <th>Validade</th>
+          <th>Demanda Diária</th>
+          <th>Avisos</th>
+        </tr>
+      </thead>
+      <tbody id="tabelaProdutos"></tbody>
+    </table>
+  </main>
+
+     
+  <div class="chatbot-container">
+    <div class="chatbot-header">💬 Assistente da Farmácia</div>
+    <div class="chatbot-messages" id="chatbotMessages"></div>
+    <div class="chatbot-input">
+      <input type="text" id="chatbotText" placeholder="Digite sua mensagem...">
+      <button onclick="enviarMensagem()">Enviar</button>
+    </div>
+  </div>
+  
+
+
+
+  <script>
+    const produtos = [
+      { nome: "Paracetamol 500mg", quantidade: 5 },
+      { nome: "Amoxicilina 500mg", quantidade: 80 },
+      { nome: "Dipirona 1g", quantidade: 200 }
+    ];
+  
+    function enviarMensagem() {
+      const input = document.getElementById("chatbotText");
+      const mensagem = input.value.trim();
+      if (!mensagem) return;
+  
+      adicionarMensagem(mensagem, "user");
+      respostaBot(mensagem);
+      input.value = "";
+    }
+  
+    function adicionarMensagem(texto, tipo) {
+      const div = document.getElementById("chatbotMessages");
+      const p = document.createElement("p");
+      p.textContent = texto;
+      p.className = tipo;
+      div.appendChild(p);
+      div.scrollTop = div.scrollHeight;
+    }
+  
+    function respostaBot(mensagem) {
+      let resposta = "Desculpe, não entendi sua pergunta.";
+  
+      // Verifica disponibilidade de medicamentos
+      produtos.forEach(produto => {
+        if (mensagem.toLowerCase().includes(produto.nome.toLowerCase().split(" ")[0])) {
+          if (produto.quantidade > 0) {
+            resposta = `✅ Temos ${produto.nome} disponível em estoque (${produto.quantidade} unidades).`;
+          } else {
+            resposta = `❌ O medicamento ${produto.nome} está em falta.`;
+          }
+        }
+      });
+  
+      // Respostas adicionais
+      if (mensagem.toLowerCase().includes("remédio") || mensagem.toLowerCase().includes("medicamento")) {
+        resposta = "Você pode consultar a lista completa de medicamentos na aba 'Produtos'.";
+      }
+  
+      adicionarMensagem(resposta, "bot");
+    }
+  </script>
+  
+
+  
+</body>
+</html>
